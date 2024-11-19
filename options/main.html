@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>設定</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" type="text/css" href="main.css">
+  <script src="../js/common/jquery.min.js"></script>
+  <script src="../js/common/qrcode.min.js"></script>
+  <script src="main.js"></script>
+</head>
+<body>
+  <div id="eventSetting" class="container">
+    <div class="header">
+      <h1>活動設定</h1>
+    </div>
+    <div class="content">
+      <div class="content-item" data-platform="tixCraft,kkTix,highSpeedRail">
+        <div class="title">
+          選擇平台
+          <button id="linkToPlatform" class="add-btn">前往</button>
+        </div>
+        <div class="content">
+          <div class="switch-radio">
+            <label class="radio-item">
+              tixCraft(拓元)
+              <input type="radio" name="platform" value="tixCraft" class="field-item" checked>
+            </label>
+            <label class="radio-item">
+              kkTix
+              <input type="radio" name="platform" value="kkTix" class="field-item">
+            </label>
+            <label class="radio-item">
+              台灣高鐵
+              <input type="radio" name="platform" value="highSpeedRail" class="field-item">
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          開賣自動選場次
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>開啟:進入[活動頁]後開始倒數，[活動開賣時間]到，自動選場次</p>
+              <div class="flex-content">
+                <div class="flex-item" data-platform="tixCraft">
+                  <div class="item-title">tixCraft</div>
+                  <div class="item-content">
+                    <img src="../images/tixCraft/autoRefreshWhenEventStart.jpg" alt="開賣自動選場次">
+                  </div>
+                </div>
+                <div class="flex-item" data-platform="kkTix">
+                  <div class="item-title">kkTix</div>
+                  <div class="item-content">
+                    <img src="../images/kkTix/autoRefreshWhenEventStart.jpg" alt="開賣自動選場次">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="autoRefreshWhenEventStart" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          活動開賣時間
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>與[time.stdtime.gov.tw]校正系統時間</p>
+              <div class="flex-item">
+                <div class="item-content">
+                  <img src="../images/common/correctSystemTime.jpg" alt="校正系統時間">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <input type="datetime-local" name="eventTime" class="field-item">
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          自動選活動
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>開啟後，自動選擇[活動]，並自動跳轉[活動頁]</p>
+              <div class="flex-content">
+                <div class="flex-item" data-platform="tixCraft">
+                  <div class="item-title">tixCraft</div>
+                  <div class="item-content">
+                    <img src="../images/tixCraft/index.jpg" alt="活動代碼">
+                  </div>
+                </div>
+                <div class="flex-item" data-platform="kkTix">
+                  <div class="item-title">kkTix</div>
+                  <div class="item-content">
+                    <img src="../images/kkTix/index.jpg" alt="活動代碼">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="autoChooseEvent" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          活動代碼(選填，首頁自動跳轉[活動頁])
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>輸入[活動代碼]，或貼上[活動連結]</p>
+              <div class="flex-content">
+                <div class="flex-item" data-platform="tixCraft">
+                  <div class="item-title">tixCraft</div>
+                  <div class="item-content">
+                    <img src="../images/tixCraft/eventCode.jpg" alt="活動代碼">
+                  </div>
+                </div>
+                <div class="flex-item" data-platform="kkTix">
+                  <div class="item-title">kkTix</div>
+                  <div class="item-content">
+                    <img src="../images/kkTix/eventCode.jpg" alt="活動代碼">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <input type="text" name="eventCode" class="field-item" placeholder="輸入活動代碼，或貼上活動連結">
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft">
+        <div class="title">
+          購票前問題(選填)
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>情境1:有些活動會先釋放一些名額，需要輸入[優先購代碼]才能搶先購買</p>
+              <p>情境2:有些活動需要輸入[自訂同意文字]，才能繼續購票</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <input type="text" name="checkCode" class="field-item">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="sessionSetting" class="container">
+    <div class="header">
+      <h1>場次設定</h1>
+    </div>
+    <div class="content">
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          無場次自動重整
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="noSessionAutoRefresh" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix,highSpeedRail">
+        <div class="title">
+          自動選場次
+          <div class="hint" data-platform="tixCraft,kkTix">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>[開賣自動選場次]開啟，且有填寫[活動開賣時間]時，</p>
+              <p>[活動開賣時間]前不會[自動選場次]，[活動開賣時間]到，會[自動選場次]</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="autoChooseSession" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          只選[優先場次]
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>關閉：會先依序選擇[優先場次]，再依序選擇[其他場次]</p>
+              <p>開啟：只會選擇[優先場次]</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="onlyChoosePrioritySession" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          優先場次關鍵字(選填)
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>輸入[活動相關關鍵字]</p>
+              <div class="flex-content">
+                <div class="flex-item" data-platform="tixCraft">
+                  <div class="item-title">tixCraft</div>
+                  <div class="item-content">
+                    <img src="../images/tixCraft/chooseEvent.jpg" alt="優先場次">
+                  </div>
+                </div>
+                <div class="flex-item" data-platform="kkTix">
+                  <div class="item-title">kkTix</div>
+                  <div class="item-content">
+                    <img src="../images/kkTix/chooseEvent.jpg" alt="優先場次">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <div class="flex-content obj-key" key-name="prioritySessionList">
+            <div class="inline-flex-item key-list">
+              <div class="flex-item" data-key="name">名稱</div>
+              <div class="flex-item" data-key="time">時間</div>
+              <div class="flex-item" data-key="place">地點</div>
+            </div>
+            <div class="data-list"></div>
+            <div class="inline-flex-item">
+              <button class="add-btn add-data">新增</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="content-item" data-platform="highSpeedRail">
+      <div class="title">
+        出發站
+      </div>
+      <div class="content">
+        <select name="startStation" class="field-item">
+          <option value="">請選擇</option>
+          <option value="南港">南港</option>
+          <option value="台北">台北</option>
+          <option value="板橋">板橋</option>
+          <option value="桃園">桃園</option>
+          <option value="新竹">新竹</option>
+          <option value="苗栗">苗栗</option>
+          <option value="台中">台中</option>
+          <option value="彰化">彰化</option>
+          <option value="雲林">雲林</option>
+          <option value="嘉義">嘉義</option>
+          <option value="台南">台南</option>
+          <option value="左營">左營</option>
+        </select>
+      </div>
+    </div>
+    <div class="content-item" data-platform="highSpeedRail">
+      <div class="title">
+        抵達站
+      </div>
+      <div class="content">
+        <select name="destinationStation" class="field-item">
+          <option value="">請選擇</option>
+          <option value="南港">南港</option>
+          <option value="台北">台北</option>
+          <option value="板橋">板橋</option>
+          <option value="桃園">桃園</option>
+          <option value="新竹">新竹</option>
+          <option value="苗栗">苗栗</option>
+          <option value="台中">台中</option>
+          <option value="彰化">彰化</option>
+          <option value="雲林">雲林</option>
+          <option value="嘉義">嘉義</option>
+          <option value="台南">台南</option>
+          <option value="左營">左營</option>
+        </select>
+      </div>
+    </div>
+    <div class="content-item" data-platform="highSpeedRail">
+      <div class="title">
+        出發日期
+        <div class="hint">
+          <div class="hint-btn">ℹ️</div>
+          <div class="hint-content">
+            <p>僅可選擇[尚未開放購票]的日期(29日後)</p>
+            <p>*[週六、日]的票會在每週五一同開放，因此[週六、日]只能選擇[週一(或之後)]的日期</p>
+          </div>
+        </div>
+      </div>
+      <div class="content">
+        <input type="date" name="startDate" class="field-item">
+      </div>
+    </div>
+    <div class="content-item" data-platform="highSpeedRail">
+      <div class="title">
+        搶票時間(自動)
+        <div class="hint">
+          <div class="hint-btn">ℹ️</div>
+          <div class="hint-content">
+            <p>
+              特殊節慶請參考[
+              <a href="https://www.thsrc.com.tw/ArticleContent/60dbfb79-ac20-4280-8ffb-b09e7c94f043" target="_blank">疏運日程表</a>
+              ]調整
+            </p>
+          </div>
+        </div>
+        <div class="addCalender">📅</div>
+      </div>
+      <div class="content">
+        <div class="inline-flex-item">
+          <input type="date" name="snapUpDate" class="field-item">
+          <span id="snapUpDateDetails" class="form-control"></span>
+        </div>
+      </div>
+    </div>
+    <div class="content-item" data-platform="highSpeedRail">
+      <div class="title">
+        出發時間
+      </div>
+      <div class="content">
+        <div class="inline-flex-item fake-time">
+          <input type="hidden" name="startTime" class="field-item real-time">
+          <select class="flex-item hour">
+            <option value="" disabled selected>時</option>
+            <option value="00">00</option>
+            <option value="05">05</option>
+            <option value="06">06</option>
+            <option value="07">07</option>
+            <option value="08">08</option>
+            <option value="09">09</option>
+            <option value="10">10</option>
+            <option value="11">11</option>
+            <option value="12">12</option>
+            <option value="13">13</option>
+            <option value="14">14</option>
+            <option value="15">15</option>
+            <option value="16">16</option>
+            <option value="17">17</option>
+            <option value="18">18</option>
+            <option value="19">19</option>
+            <option value="20">20</option>
+            <option value="21">21</option>
+            <option value="22">22</option>
+            <option value="23">23</option>
+          </select>
+          <select class="flex-item minute">
+            <option value="" disabled selected>分</option>
+            <option value="00">00</option>
+            <option value="30">30</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="content-item" data-platform="highSpeedRail">
+      <div class="title">
+        全票張數
+        <button id="preFilledData" class="add-btn">預填資料</button>
+      </div>
+      <div class="content">
+        <input type="number" name="numberOfAdultTickets" class="field-item" min="0" max="4" value="1" placeholder="預設:2">
+      </div>
+    </div>
+  </div>
+  <div id="ticketSetting" class="container">
+    <div class="header">
+      <h1>票券設定</h1>
+    </div>
+    <div class="content">
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          無票自動重整
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="noTicketAutoRefresh" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix,highSpeedRail">
+        <div class="title">
+          自動選票
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="autoChooseTicket" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          只選[優先票種]
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>關閉：會先依序選擇[優先票種]，再選擇[有庫存第一個]票種</p>
+              <p>開啟：只會選擇[優先票種]</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="onlyChoosePriorityTicket" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          可接受低於[張數]
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>開啟：皆無超過[張數]的票種時，會再選擇低於[張數]且尚有票的票種。</p>
+              <p>關閉：不再選擇低於[張數]的票種。</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="autoChooseTicketWhenLower" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          優先票種(選填，斷行分隔)
+        </div>
+        <div class="content">
+          <textarea name="priorityTicketList" class="field-item" placeholder="依照優先順序填入"></textarea>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix">
+        <div class="title">
+          張數
+        </div>
+        <div class="content">
+          <input type="number" name="numberOfTickets" class="field-item" min="1" max="4" value="2" placeholder="預設:2">
+        </div>
+      </div>
+      <div class="content-item" data-platform="kkTix">
+        <div class="title">
+          自動填答案
+          <div class="hint">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>開啟後，自動填入[預填答案]</p>
+              <p>(目前僅支援[問答題])</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="autoFillAnswer" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="kkTix">
+        <div class="title">預填答案(選填，斷行分隔)</div>
+        <div class="content">
+          <textarea name="preFilledAnswers" class="field-item" placeholder="依照順序填入"></textarea>
+        </div>
+      </div>
+      <div class="content-item" data-platform="highSpeedRail">
+        <div class="title">
+          車次關鍵字
+        </div>
+        <div class="content">
+          <div class="flex-content obj-key" key-name="ticketList">
+            <div class="inline-flex-item key-list">
+              <div class="flex-item" data-key="departureTime">發車時間</div>
+              <div class="flex-item" data-key="arrivalTime">抵達時間</div>
+              <div class="flex-item" data-key="trainCode">車次</div>
+            </div>
+            <div class="data-list"></div>
+            <div class="inline-flex-item">
+              <button class="add-btn add-data">新增</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="floatingButton">
+    <a href="#eventSetting" class="floatingButton">活動設定</a>
+    <a href="#sessionSetting" class="floatingButton">場次設定</a>
+    <a href="#ticketSetting" class="floatingButton">票券設定</a>
+  </div>
+  <!-- 彈跳視窗 -->
+  <div class="popup-overlay" id="popup">
+    <div class="popup-content">
+      <div class="popup-header"></div>
+      <div class="popup-body"></div>
+      <div class="popup-footer">
+        <button class="confirm-btn"></button>
+        <button class="cancel-btn"></button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
