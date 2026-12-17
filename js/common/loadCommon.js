@@ -1,3 +1,86 @@
+let intervalTime = 100;
+let areaListSelector = null;
+
+//取得 Cookie
+function getCookie(name) {
+  const match = document.cookie.match(
+    new RegExp("(?:^|; )" + name + "=([^;]*)"),
+  );
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+// 設定 Cookie
+function setCookie(name, value) {
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; SameSite=Lax`;
+}
+
+// 備份 Cookie
+function saveCookies(cookies) {
+  if (!cookies) return;
+  chrome.storage.sync.set({
+    document_cookie: cookies,
+  },
+  function () {
+    // console.log("Cookie 備份完成", cookies);
+  });
+}
+
+// 還原 Cookie
+function restoreCookies(cookies) {
+  if (!cookies) return;
+  for (const [key, value] of Object.entries(cookies)) {
+    setCookie(key, value);
+  }
+  // console.log("Cookie 還原完成", cookies);
+}
+
+//等待元素建立
+function waitForElement(selector, parent = document, condition = null, timeout = 5000) {
+  return new Promise((resolve, reject) => {
+    const findElement = () => {
+      const element = parent.querySelector(selector);
+
+      if (element && (!condition || condition(element))) {
+        return element;
+      }
+
+      return null;
+    };
+
+    const check = () => {
+      const element = findElement();
+
+      if (element) {
+        observer.disconnect();
+        clearTimeout(timer);
+        resolve(element);
+      }
+    };
+
+    const observer = new MutationObserver(check);
+
+    observer.observe(parent, {
+      childList: true,
+      subtree: true,
+      attributes: true
+    });
+
+    const timer = setTimeout(() => {
+      observer.disconnect();
+      reject(new Error(`等待元素逾時：${selector}`));
+    }, timeout);
+
+    check();
+  });
+}
+
+//從元素中取的[數值]
+function getNumber(number_text) {
+  if (!number_text) return 0;
+  const match = number_text.replace(/,/g, '').match(/\d+/);
+  return match ? Number(match[0]) : 0;
+}
+
 async function simulateEvent(element, eventName) {
   if (!element || !element[0] || !eventName){
     return;
@@ -27,6 +110,7 @@ async function simulateMouseEvent(element, eventName) {
 }
 
 function includesText(fullText, findText) {
+  // console.log(fullText, findText);
   if (!findText || !fullText){
     return true;
   }
@@ -92,7 +176,7 @@ async function checkEventStart(eventTime) {
 
 function countDownTime(eventsContainer, areaListSelector, eventTime, timesUpCallback) {
   const eventStartTime = new Date(eventTime);
-  eventsContainer[0].scrollIntoView();
+  eventsContainer[0]?.scrollIntoView();
   async function updateCountdown() {
     const eventCountdownEl = eventsContainer.find('#eventCountdown').length
       ? eventsContainer.find('#eventCountdown')
@@ -121,4 +205,17 @@ function countDownTime(eventsContainer, areaListSelector, eventTime, timesUpCall
     }
   }
   updateCountdown();
+}
+
+let lastUrl = location.href;
+function watchUrlChange(onChangeCallback){
+  setInterval(() => {
+      const currentUrl = location.href;
+      if (currentUrl !== lastUrl) {
+        lastUrl = currentUrl;
+        if(onChangeCallback){
+          onChangeCallback(lastUrl);
+        }
+      }
+  }, 100);
 }

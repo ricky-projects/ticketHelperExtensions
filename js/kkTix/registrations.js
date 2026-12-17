@@ -53,8 +53,9 @@
  * 7.
  * 【需手動】送出
  */
-const intervalTime      = 100;
-const areaListSelector  = '.ticket-list>.ticket-unit';
+intervalTime      = 100;
+areaListSelector  = '.ticket-list>.ticket-unit';
+
 const waitTicketListOpen = setInterval(async () => {
   if ($('.arena-ticket-wrapper').length && $(areaListSelector).length === 0) {
     return;
@@ -102,24 +103,24 @@ const waitTicketListOpen = setInterval(async () => {
 }, intervalTime);
 
 async function getTicket(priorityTicketList, numberOfTickets, autoChooseTicket, onlyChoosePriorityTicket, autoChooseTicketWhenLower) {
-  let targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, autoChooseTicket, true);
+  let targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, autoChooseTicket, false);
   if(autoChooseTicketWhenLower && !targetTicket){
-    targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, autoChooseTicket, false);
+    targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, autoChooseTicket, true);
   }
   if(!onlyChoosePriorityTicket){
     if(!targetTicket){
-      targetTicket = await getAbleTicket(numberOfTickets, autoChooseTicket, true);
+      targetTicket = await getAbleTicket(numberOfTickets, autoChooseTicket, false);
     }
     if(autoChooseTicketWhenLower && !targetTicket){
-      targetTicket = await getAbleTicket(numberOfTickets, autoChooseTicket, false);
+      targetTicket = await getAbleTicket(numberOfTickets, autoChooseTicket, true);
     }
   }
   return targetTicket;
 }
 
 /**
- * overChooseTicket:true ，優先票種(未超過[選擇的票數])
- * overChooseTicket:false，優先票種(可超過[選擇的票數])
+ * overChooseTicket:false，優先票種(未超過[選擇的票數])
+ * overChooseTicket:true ，優先票種(可超過[選擇的票數])
  */
 async function getListAbleTicket(priorityTicketList, numberOfTickets, autoChooseTicket, overChooseTicket) {
   let targetTicket = false;
@@ -150,8 +151,8 @@ async function getListAbleTicket(priorityTicketList, numberOfTickets, autoChoose
 }
 
 /**
- * overChooseTicket:true ，第一個可選擇票種(未超過[選擇的票數])
- * overChooseTicket:false，第一個可選擇票種(可超過[選擇的票數])
+ * overChooseTicket:false，第一個可選擇票種(未超過[選擇的票數])
+ * overChooseTicket:true ，第一個可選擇票種(可超過[選擇的票數])
  */
 async function getAbleTicket(numberOfTickets, autoChooseTicket, overChooseTicket) {
   if(!autoChooseTicket){
@@ -182,7 +183,7 @@ async function setQuantity(targetTicket, numberOfTickets, overChooseTicket) {
     for (let i=0; i<numberOfTickets; i++) {
       await simulateMouseEvent(ticketQuantityPlusBtn, 'click');
     }
-    if(overChooseTicket){
+    if(!overChooseTicket){
       if(ticketQuantityInput.val()*1 < numberOfTickets){
         const ticketMinusQuantity = ticketQuantityInput.val()*1;
         for (let i=0; i<ticketMinusQuantity; i++) {

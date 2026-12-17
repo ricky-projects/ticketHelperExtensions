@@ -52,7 +52,8 @@ $(document).ready(function () {
     const linkList = {
       kkTix         : 'https://kktix.com/',
       tixCraft      : 'https://tixcraft.com/',
-      highSpeedRail : 'https://irs.thsrc.com.tw/IMINT/'
+      highSpeedRail : 'https://irs.thsrc.com.tw/IMINT/',
+      ticketPlus    : 'https://ticketplus.com.tw/',
     };
     if(linkList[platform]){
       window.open(linkList[platform], '_blank');
@@ -83,20 +84,22 @@ $(document).ready(function () {
   $(".data-list").on('change', '.data-item>.data', function () {
     let data = [];
     const dataObj = $(this);
-    const dataItem = dataObj.parent();
+    const dataList = dataObj.parents('.data-list');
     const key = dataObj.parents('.obj-key').attr('key-name');
-    let anyData = false;
-    let item = {};
-    dataItem.children('.data').each(function () {
-      const eachDataObj = $(this);
-      item[eachDataObj.attr('data-key')] = eachDataObj.val();
-      if(eachDataObj.val()){
-        anyData = true;
+    dataList.children('.data-item').each(function () {
+      let anyData = false;
+      let item = {};
+      $(this).children('.data').each(function () {
+        const eachDataObj = $(this);
+        item[eachDataObj.attr('data-key')] = eachDataObj.val();
+        if(eachDataObj.val()){
+          anyData = true;
+        }
+      });
+      if(anyData){
+        data.push(item);
       }
     });
-    if(anyData){
-      data.push(item);
-    }
     updateStorage(key, data);
   });
 
@@ -258,6 +261,11 @@ function platformChange(platform) {
         time: 1,
         name: 2,
         place: 3
+      },
+      ticketPlus: {
+        name: 1,
+        time: 2,
+        place: 3
       }
     },
   };
@@ -328,7 +336,12 @@ function eventCodeParse(eventCode) {
       'ticket/verify',
       'ticket/area',
       'ticket/ticket'
-    ]
+    ],
+    //https://ticketplus.com.tw/${compare}/${eventCode}
+    ticketPlus: [
+      'activity',
+      'order'
+    ],
   };
   if(!platform || !compareList[platform]){
     return eventCode;

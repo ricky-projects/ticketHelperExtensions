@@ -1,4 +1,5 @@
-const intervalTime = 100;
+areaListSelector = '#BookingS1Form';
+
 const monthList = ['', '一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
 const selectStartStation = $('[name="selectStartStation"]'); // 出發站
 const selectDestinationStation = $('[name="selectDestinationStation"]'); // 抵達站
@@ -9,7 +10,6 @@ const typesOfTrain = $('[name="trainTypeContainer:typesoftrain"]'); // 車次需
 const securityCodeImg = $('#BookingS1Form_homeCaptcha_passCode'); // 驗證碼圖片
 const securityCode = $('[name="homeCaptcha:securityCode"]'); // 驗證碼輸入框
 const submitButton = $('[name="SubmitButton"]');
-const areaListSelector = '#BookingS1Form';
 const eventsContainer = $(areaListSelector);
 let startDate = '';
 let snapUpDate = '';

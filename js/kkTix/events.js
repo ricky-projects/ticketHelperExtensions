@@ -26,8 +26,9 @@
  *   endif
  * endif
  */
-const intervalTime      = 100;
-const areaListSelector  = '.event-list>ul>li';
+intervalTime      = 100;
+areaListSelector  = '.event-list>ul>li';
+
 const nextStepButton    = $('.tickets>.btn-point');
 const eventsContainer   = (nextStepButton.length) ? nextStepButton.parent() : $(areaListSelector).parents('.event-list:first');
 let waitEventStart;
@@ -54,7 +55,8 @@ async function loadSessionList(){
     if(!eventStart && autoRefreshWhenEventStart){
       countDownTime(eventsContainer, areaListSelector, eventTime, loadSessionList);
     }
-    const runChooseSession = autoRefreshWhenEventStart && (eventStart || !eventTime);
+    const blockChooseSession = autoChooseSession && autoRefreshWhenEventStart && !!eventTime && !eventStart;
+    const runChooseSession = autoRefreshWhenEventStart && !!eventTime && eventStart;
 
     if(nextStepButton.length){    
       if(autoChooseSession && runChooseSession){
@@ -81,7 +83,7 @@ async function loadSessionList(){
           }
           chooseFirstSession  = false;
           anyChooseSession    = true;
-          if(autoChooseSession && runChooseSession){
+          if((autoChooseSession || runChooseSession) && !blockChooseSession){
             await simulateMouseEvent(prioritySessionTargetButton, 'click');
           }
         }
@@ -91,7 +93,7 @@ async function loadSessionList(){
     if (chooseFirstSession) {
       const firstSessionButton = $(`${areaListSelector}>.content>.btn-point:first`);
       if (firstSessionButton.length) {
-        if (!onlyChoosePrioritySession && autoChooseSession && runChooseSession) {
+        if (!onlyChoosePrioritySession && (autoChooseSession || runChooseSession) && !blockChooseSession) {
           await simulateMouseEvent(firstSessionButton, 'click');
         }
         anyChooseSession = true;

@@ -301,6 +301,7 @@ textarea::placeholder {
 .switch-radio {
   display: flex; /* 使項目水平排列 */
   gap: 10px; /* 每個選項之間的間距 */
+  flex-wrap: wrap;/* wrap balance */
 }
 
 .switch-radio>.radio-item {

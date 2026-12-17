@@ -1,6 +1,6 @@
 {
     "name": "搶票小幫手",
-    "description": "tixCraft(拓元)/kkTix/台灣高鐵",
+    "description": "tixCraft(拓元)/kkTix(華娛)/ticketPlus(遠大)/台灣高鐵",
     "version": "1.0.0",
     "manifest_version": 3,
     "permissions": [
@@ -92,6 +92,23 @@
             ],
             "run_at": "document_end",
             "js" : [ "js/common/jquery.min.js", "js/common/loadCommon.js", "js/kkTix/registrations.js" ]
+        },
+
+        {
+            "matches" : [
+                "https://ticketplus.com.tw/*"
+            ],
+            "run_at": "document_end",
+            "js" : [
+                "js/common/jquery.min.js",
+                "js/common/loadCommon.js",
+                "js/ticketPlus/block.js",
+                "js/ticketPlus/index.js",
+                "js/ticketPlus/activity.js",
+                "js/ticketPlus/order.js",
+                "js/ticketPlus/autoLogin.js",
+                "js/ticketPlus/router.js"
+            ]
         },
 
         {

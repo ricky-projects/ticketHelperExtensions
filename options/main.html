@@ -14,7 +14,7 @@
       <h1>活動設定</h1>
     </div>
     <div class="content">
-      <div class="content-item" data-platform="tixCraft,kkTix,highSpeedRail">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus,highSpeedRail">
         <div class="title">
           選擇平台
           <button id="linkToPlatform" class="add-btn">前往</button>
@@ -26,8 +26,12 @@
               <input type="radio" name="platform" value="tixCraft" class="field-item" checked>
             </label>
             <label class="radio-item">
-              kkTix
+              kkTix(華娛)
               <input type="radio" name="platform" value="kkTix" class="field-item">
+            </label>
+            <label class="radio-item">
+              ticketPlus(遠大)
+              <input type="radio" name="platform" value="ticketPlus" class="field-item">
             </label>
             <label class="radio-item">
               台灣高鐵
@@ -36,7 +40,7 @@
           </div>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           開賣自動選場次
           <div class="hint">
@@ -56,6 +60,12 @@
                     <img src="../images/kkTix/autoRefreshWhenEventStart.jpg" alt="開賣自動選場次">
                   </div>
                 </div>
+                <div class="flex-item" data-platform="ticketPlus">
+                  <div class="item-title">ticketPlus</div>
+                  <div class="item-content">
+                    <img src="../images/ticketPlus/autoRefreshWhenEventStart.jpg" alt="開賣自動選場次">
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -67,7 +77,7 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           活動開賣時間
           <div class="hint">
@@ -86,7 +96,7 @@
           <input type="datetime-local" name="eventTime" class="field-item">
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           自動選活動
           <div class="hint">
@@ -106,6 +116,12 @@
                     <img src="../images/kkTix/index.jpg" alt="活動代碼">
                   </div>
                 </div>
+                <div class="flex-item" data-platform="ticketPlus">
+                  <div class="item-title">ticketPlus</div>
+                  <div class="item-content">
+                    <img src="../images/ticketPlus/index.jpg" alt="活動代碼">
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -117,7 +133,7 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           活動代碼(選填，首頁自動跳轉[活動頁])
           <div class="hint">
@@ -135,6 +151,12 @@
                   <div class="item-title">kkTix</div>
                   <div class="item-content">
                     <img src="../images/kkTix/eventCode.jpg" alt="活動代碼">
+                  </div>
+                </div>
+                <div class="flex-item" data-platform="ticketPlus">
+                  <div class="item-title">ticketPlus</div>
+                  <div class="item-content">
+                    <img src="../images/ticketPlus/eventCode.jpg" alt="活動代碼">
                   </div>
                 </div>
               </div>
@@ -160,6 +182,25 @@
           <input type="text" name="checkCode" class="field-item">
         </div>
       </div>
+      <div class="content-item" data-platform="ticketPlus">
+        <div class="title">
+          備份登入資訊，並還原
+          <div class="hint" data-platform="ticketPlus">
+            <div class="hint-btn">ℹ️</div>
+            <div class="hint-content">
+              <p>因[登入資訊]可能會掉，造成要一直輸入帳號(電話)、密碼</p>
+              <p>所以將[cookie]的登入資訊備份於[chrome.storage]，來還原[cookie]的登入資訊</p>
+              <p>(關閉或過期時會清掉[chrome.storage]中的備份)</p>
+            </div>
+          </div>
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="backup_login_info" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
     </div>
   </div>
   <div id="sessionSetting" class="container">
@@ -167,7 +208,7 @@
       <h1>場次設定</h1>
     </div>
     <div class="content">
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           無場次自動重整
         </div>
@@ -178,10 +219,10 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix,highSpeedRail">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus,highSpeedRail">
         <div class="title">
           自動選場次
-          <div class="hint" data-platform="tixCraft,kkTix">
+          <div class="hint" data-platform="tixCraft,kkTix,ticketPlus">
             <div class="hint-btn">ℹ️</div>
             <div class="hint-content">
               <p>[開賣自動選場次]開啟，且有填寫[活動開賣時間]時，</p>
@@ -196,7 +237,7 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           只選[優先場次]
           <div class="hint">
@@ -214,7 +255,7 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           優先場次關鍵字(選填)
           <div class="hint">
@@ -232,6 +273,12 @@
                   <div class="item-title">kkTix</div>
                   <div class="item-content">
                     <img src="../images/kkTix/chooseEvent.jpg" alt="優先場次">
+                  </div>
+                </div>
+                <div class="flex-item" data-platform="ticketPlus">
+                  <div class="item-title">ticketPlus</div>
+                  <div class="item-content">
+                    <img src="../images/ticketPlus/chooseEvent.jpg" alt="優先場次">
                   </div>
                 </div>
               </div>
@@ -387,7 +434,7 @@
       <h1>票券設定</h1>
     </div>
     <div class="content">
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           無票自動重整
         </div>
@@ -398,7 +445,7 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix,highSpeedRail">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus,highSpeedRail">
         <div class="title">
           自動選票
         </div>
@@ -409,7 +456,7 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           只選[優先票種]
           <div class="hint">
@@ -427,7 +474,23 @@
           </label>
         </div>
       </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
+        <div class="title">
+          優先票種(選填，斷行分隔)
+        </div>
+        <div class="content">
+          <textarea name="priorityTicketList" class="field-item" placeholder="依照優先順序填入"></textarea>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
+        <div class="title">
+          張數
+        </div>
+        <div class="content">
+          <input type="number" name="numberOfTickets" class="field-item" min="1" max="4" value="2" placeholder="預設:2">
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
           可接受低於[張數]
           <div class="hint">
@@ -443,22 +506,6 @@
             <input type="checkbox" name="autoChooseTicketWhenLower" class="field-item">
             <span class="slider"></span>
           </label>
-        </div>
-      </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
-        <div class="title">
-          優先票種(選填，斷行分隔)
-        </div>
-        <div class="content">
-          <textarea name="priorityTicketList" class="field-item" placeholder="依照優先順序填入"></textarea>
-        </div>
-      </div>
-      <div class="content-item" data-platform="tixCraft,kkTix">
-        <div class="title">
-          張數
-        </div>
-        <div class="content">
-          <input type="number" name="numberOfTickets" class="field-item" min="1" max="4" value="2" placeholder="預設:2">
         </div>
       </div>
       <div class="content-item" data-platform="kkTix">
@@ -501,6 +548,17 @@
               <button class="add-btn add-data">新增</button>
             </div>
           </div>
+        </div>
+      </div>
+      <div class="content-item" data-platform="ticketPlus">
+        <div class="title">
+          有符合條件時自動送出
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="autoSubmitIfMatched" class="field-item">
+            <span class="slider"></span>
+          </label>
         </div>
       </div>
     </div>

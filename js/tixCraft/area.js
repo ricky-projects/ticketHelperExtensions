@@ -41,7 +41,8 @@
  *  endif
  * endif
  */
-const areaListSelector = 'ul.area-list>li';
+areaListSelector = 'ul.area-list>li';
+
 chrome.storage.sync.get([
   "noTicketAutoRefresh",
   "autoChooseTicket",
@@ -75,24 +76,24 @@ chrome.storage.sync.get([
 });
 
 async function getTicket(priorityTicketList, numberOfTickets, onlyChoosePriorityTicket, autoChooseTicketWhenLower) {
-  let targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, true);
+  let targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, false);
   if(autoChooseTicketWhenLower && !targetTicket){
-    targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, false);
+    targetTicket = await getListAbleTicket(priorityTicketList, numberOfTickets, true);
   }
   if(!onlyChoosePriorityTicket){
     if(!targetTicket){
-      targetTicket = await getAbleTicket(numberOfTickets, true);
+      targetTicket = await getAbleTicket(numberOfTickets, false);
     }
     if(autoChooseTicketWhenLower && !targetTicket){
-      targetTicket = await getAbleTicket(numberOfTickets, false);
+      targetTicket = await getAbleTicket(numberOfTickets, true);
     }
   }
   return targetTicket;
 }
 
 /**
- * overChooseTicket:true ，優先票種(未超過[選擇的票數])
- * overChooseTicket:false，優先票種(可超過[選擇的票數])
+ * overChooseTicket:false，優先票種(未超過[選擇的票數])
+ * overChooseTicket:true ，優先票種(可超過[選擇的票數])
  */
 async function getListAbleTicket(priorityTicketList, numberOfTickets, overChooseTicket) {
   let targetTicket = null;
@@ -109,7 +110,7 @@ async function getListAbleTicket(priorityTicketList, numberOfTickets, overChoose
         if(!includesPriorityTicket || targetTicket){
           continue;
         }
-        if(!overChooseTicket){
+        if(overChooseTicket){
           targetTicket = area;
           continue;
         }
@@ -134,15 +135,15 @@ async function getListAbleTicket(priorityTicketList, numberOfTickets, overChoose
 }
 
 /**
- * overChooseTicket:true ，第一個可選擇票種(未超過[選擇的票數])
- * overChooseTicket:false，第一個可選擇票種(可超過[選擇的票數])
+ * overChooseTicket:false，第一個可選擇票種(未超過[選擇的票數])
+ * overChooseTicket:true ，第一個可選擇票種(可超過[選擇的票數])
  */
 async function getAbleTicket(numberOfTickets, overChooseTicket) {
   let targetTicket = null;
   const chooseAbleTicketObj = $(`${areaListSelector}:has(a>span)`);
   if (chooseAbleTicketObj.length) {
     for await (const area of chooseAbleTicketObj) {
-      if(!overChooseTicket){
+      if(overChooseTicket){
         targetTicket = area;
         break;
       }

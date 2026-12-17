@@ -34,11 +34,12 @@
  *   endif
  * endif
  */
+intervalTime      = 100;
+areaListSelector  = '#gameList';
+
 const isGamePage        = window.location.pathname.includes('game');
 const gamePath          = window.location.pathname.replace("/detail/", "/game/");
 const buyTicketsNowBtn  = $(`a[href="${gamePath}"]`);
-const intervalTime      = 100;
-const areaListSelector  = '#gameList';
 let eventsContainer     = isGamePage ? $('#game-container>.container>.gamelist') : $('#gameListContainer'),
   waitGameListOpen, waitEventStart;
 
@@ -80,7 +81,8 @@ async function loadSessionList(){
       if(!eventStart && autoRefreshWhenEventStart){
         countDownTime(eventsContainer, areaListSelector, eventTime, loadSessionList);
       }
-      const runChooseSession = autoRefreshWhenEventStart && (eventStart || !eventTime);
+      const blockChooseSession = autoChooseSession && autoRefreshWhenEventStart && !!eventTime && !eventStart;
+      const runChooseSession = autoRefreshWhenEventStart && !!eventTime && eventStart;
 
       if (prioritySessionList.length) {
         for await (const prioritySession of prioritySessionList) {
@@ -100,7 +102,7 @@ async function loadSessionList(){
             }
             chooseFirstSession  = false;
             anyChooseSession    = true;
-            if(autoChooseSession && runChooseSession){
+            if((autoChooseSession || runChooseSession) && !blockChooseSession){
               simulateMouseEvent(prioritySessionTargetButton, 'click');
             }
           }
@@ -110,7 +112,7 @@ async function loadSessionList(){
       if (chooseFirstSession) {
         const firstSessionButton = $(`${areaListSelector} tr>td>button:first`);
         if (firstSessionButton.length){
-          if(!onlyChoosePrioritySession && autoChooseSession && runChooseSession) {
+          if (!onlyChoosePrioritySession && (autoChooseSession || runChooseSession) && !blockChooseSession) {
             simulateMouseEvent(firstSessionButton, 'click');
           }
           anyChooseSession = true;
