@@ -51,10 +51,10 @@ document.addEventListener('click', async function (event) {
 async function refresh() {
   const refreshBtn = $('button:has(.mdi-refresh)');
   const nextBtn = $('.nextBtn');
-  $(areaListSelector+':has(.soldout)').hide();
   chrome.storage.sync.get([
     "autoRefreshWhenEventStart",
     "eventTime",
+    "noTicketAutoHide",
     "noTicketAutoRefresh",
     "autoChooseTicket",
     "onlyChoosePriorityTicket",
@@ -65,6 +65,7 @@ async function refresh() {
   ], async function (result) {
     const autoRefreshWhenEventStart = result.autoRefreshWhenEventStart || false;
     const eventTime                 = result.eventTime || '';
+    const noTicketAutoHide          = result.noTicketAutoHide || false;
     const noTicketAutoRefresh       = result.noTicketAutoRefresh || false;
     const autoChooseTicket          = result.autoChooseTicket || false;
     const onlyChoosePriorityTicket  = result.onlyChoosePriorityTicket || false;
@@ -72,7 +73,12 @@ async function refresh() {
     const priorityTicketList        = result.priorityTicketList ? result.priorityTicketList.split("\n") : [];
     const numberOfTickets           = result.numberOfTickets || 2;
     const autoSubmitIfMatched       = result.autoSubmitIfMatched || false;
-    const visibleArea               = $(areaListSelector+':visible');
+    const soldOutArea               = $(areaListSelector+':has(.soldout)');
+    const notSoldOutArea            = $(areaListSelector+':not(:has(.soldout))');
+
+    if(noTicketAutoHide){
+      soldOutArea.hide();
+    }
 
     const eventStart = await checkEventStart(eventTime);
     if(!eventStart && autoRefreshWhenEventStart){
@@ -81,11 +87,11 @@ async function refresh() {
     const blockChooseSession = noTicketAutoRefresh && autoRefreshWhenEventStart && !!eventTime && !eventStart;
     const runChooseSession = autoRefreshWhenEventStart && !!eventTime && eventStart;
 
-    $(visibleArea)
+    $(notSoldOutArea)
       .css('font-size', '')
       .css('background-color', '');
 
-    if(visibleArea.length === 0){
+    if(notSoldOutArea.length === 0){
       if((noTicketAutoRefresh || runChooseSession) && !blockChooseSession){
         await simulateMouseEvent(refreshBtn, 'click');
         await waitForElement(
@@ -172,7 +178,7 @@ async function getTicket(priorityTicketList, numberOfTickets, autoChooseTicket, 
 function getSortedTickets() {
   const tickets = [];
 
-  $(areaListSelector + ':visible').each(function(index) {
+  $(areaListSelector + ':not(.soldout)').each(function(index) {
     const area = $(this);
 
     const ticket_name = area.find('.col-8')

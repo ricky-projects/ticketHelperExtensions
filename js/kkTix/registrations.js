@@ -63,6 +63,7 @@ const waitTicketListOpen = setInterval(async () => {
   clearInterval(waitTicketListOpen);
 
   chrome.storage.sync.get([
+    "noTicketAutoHide",
     "noTicketAutoRefresh",
     "autoChooseTicket",
     "onlyChoosePriorityTicket",
@@ -72,6 +73,7 @@ const waitTicketListOpen = setInterval(async () => {
     "autoFillAnswer",
     "preFilledAnswers"
   ], async function (result) {
+    const noTicketAutoHide          = result.noTicketAutoHide || false;
     const noTicketAutoRefresh       = result.noTicketAutoRefresh || false;
     const autoChooseTicket          = result.autoChooseTicket || false;
     const onlyChoosePriorityTicket  = result.onlyChoosePriorityTicket || false;
@@ -86,6 +88,12 @@ const waitTicketListOpen = setInterval(async () => {
     }
 
     await getTicket(priorityTicketList, numberOfTickets, autoChooseTicket, onlyChoosePriorityTicket, autoChooseTicketWhenLower);
+
+    const soldOutArea = $(`${areaListSelector}:not(:has(.ticket-quantity>input))`);
+
+    if(noTicketAutoHide){
+      soldOutArea.hide();
+    }
 
     if($(`${areaListSelector} .ticket-quantity>input`).length === 0){
       if(noTicketAutoRefresh || confirm("無可選擇數量，是否重新整理頁面?")){

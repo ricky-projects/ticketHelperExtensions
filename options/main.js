@@ -1,8 +1,5 @@
 $(document).ready(function () {
-  $(".field-item").each(function () {
-    const key = $(this).attr("name");
-    initializeField(`[name="${key}"]`, key);
-  });
+  reloadData();
 
   chrome.storage.sync.get([
     'prioritySessionList',
@@ -231,6 +228,99 @@ $(document).ready(function () {
       });
     });
   });
+
+
+  $('#load-setting-btn').click(async function () {
+    let clipboardText = '';
+    try {
+      const text = await navigator.clipboard.readText();
+      const data = JSON.parse(text.trim());
+      if (data && typeof data === 'object' && !Array.isArray(data)) {
+        clipboardText = text;
+      }
+    } catch (error) {
+      console.warn('剪貼簿內容無效：', error);
+    }
+    openPopup({
+      'title': '請於文字框內貼上設定內容',
+      'content': [
+        {
+          'type': 'textarea',
+          'label': clipboardText ? '已自動帶入[剪貼簿內容]' : '',
+          'name': 'load-settings-text',
+          'placeholder': '請貼上先前複製的設定內容...',
+          'value': clipboardText,
+        },
+      ],
+      'confirmText': '載入設定',
+      'confirmAction': async function () {
+        try {
+          // 取得文字框內容
+          const text = $('[name="popup-load-settings-text').val();
+          if (!text) {
+            alert('請先貼上設定內容！');
+            return;
+          }
+          // 解析 JSON
+          const data = JSON.parse(text.trim());
+          // 確認資料格式
+          if (!data || typeof data !== 'object' || Array.isArray(data)) {
+            throw new Error('設定格式不正確');
+          }
+          await chrome.storage.sync.clear();
+          // 寫入 Chrome Storage
+          await chrome.storage.sync.set(data);
+          $('#popup').hide();
+          reloadData();
+        } catch (error) {
+          console.error('載入設定失敗：', error);
+          alert('設定格式錯誤或載入失敗，請確認內容是否正確！');
+        }
+      },
+    });
+  });
+
+  $('#copy-setting-btn').click(async function () {
+    try {
+      // 取得所有設定
+      const data = await chrome.storage.sync.get(null);
+      // 複製到剪貼簿
+      await navigator.clipboard.writeText(JSON.stringify(data));
+      console.log(data);
+      openPopup({
+        'title': '已複製設定',
+        'content': [
+          {
+            'type': 'h4',
+            'label': '可將複製的設定內容分享給他人，對方只需透過「載入設定」即可匯入並套用。',
+          },
+        ],
+        'showCancel': false,
+      });
+    } catch (error) {
+      console.error('複製失敗：', error);
+      openPopup({
+        'title': '複製失敗',
+        'content': ['無法複製設定，請稍後再試。'],
+        'showCancel': false,
+      });
+    }
+  });
+
+  $('#clear-setting-btn').click(function () {
+    openPopup({
+      'title': '確定要清除設定嗎?',
+      'content': [
+        { 'type': 'h4', 'label': '清除後將無法還原' },
+      ],
+      'confirmText': '確定',
+      'confirmAction': async function () {
+        $('#popup').hide();
+        await chrome.storage.sync.clear();
+        reloadData();
+      },
+    });
+  });
 });
 
 function filterPlatformObj(obj, platform){
@@ -285,7 +375,7 @@ function updateStorage(key, value) {
   let data = {};
   data[key] = value;
   chrome.storage.sync.set(data, function () {
-    console.log(key, value);
+    console.log(`${key} -> ${value}`);
   });
 }
 
@@ -566,4 +656,11 @@ function openPopup(inputOptions) {
   cancelBtn.off('click');
   confirmBtn.click(options.confirmAction);
   cancelBtn.click(options.cancelAction);
+}
+
+function reloadData(){
+  $(".field-item").each(function () {
+    const key = $(this).attr("name");
+    initializeField(`[name="${key}"]`, key);
+  });
 }

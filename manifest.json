@@ -1,7 +1,7 @@
 {
     "name": "搶票小幫手",
     "description": "tixCraft(拓元)/kkTix(華娛)/ticketPlus(遠大)/台灣高鐵",
-    "version": "1.0.0",
+    "version": "2.1.0",
     "manifest_version": 3,
     "permissions": [
         "activeTab",
@@ -22,6 +22,7 @@
                 "https://*.tixcraft.com/*",
                 "https://kktix.com/*",
                 "https://*.kktix.cc/*",
+                "https://ticketplus.com.tw/*",
                 "https://irs.thsrc.com.tw/*"
             ]
         }
@@ -106,7 +107,6 @@
                 "js/ticketPlus/index.js",
                 "js/ticketPlus/activity.js",
                 "js/ticketPlus/order.js",
-                "js/ticketPlus/autoLogin.js",
                 "js/ticketPlus/router.js"
             ]
         },

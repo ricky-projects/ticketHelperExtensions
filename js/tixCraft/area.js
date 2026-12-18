@@ -44,6 +44,7 @@
 areaListSelector = 'ul.area-list>li';
 
 chrome.storage.sync.get([
+  "noTicketAutoHide",
   "noTicketAutoRefresh",
   "autoChooseTicket",
   "onlyChoosePriorityTicket",
@@ -51,6 +52,7 @@ chrome.storage.sync.get([
   "priorityTicketList",
   "numberOfTickets"
 ], async function (result) {
+  const noTicketAutoHide          = result.noTicketAutoHide || false;
   const noTicketAutoRefresh       = result.noTicketAutoRefresh || false;
   const autoChooseTicket          = result.autoChooseTicket || false;
   const onlyChoosePriorityTicket  = result.onlyChoosePriorityTicket || false;
@@ -62,10 +64,13 @@ chrome.storage.sync.get([
   if(autoChooseTicket && targetTicket && $(targetTicket).length){
     simulateMouseEvent($(targetTicket).find('a'), 'click');
   }
+  const soldOutArea = $(`${areaListSelector}:has(font:contains('已售完'))`);
   
-  $(`${areaListSelector}:has(font:contains('已售完'))`).hide();
+  if(noTicketAutoHide){
+    soldOutArea.hide();
+  }
   if (
-    $(`${areaListSelector}[style*="display: none;"]`).length
+    soldOutArea.length
     ===
     $(`${areaListSelector}`).length
   ) {

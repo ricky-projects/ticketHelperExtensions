@@ -17,7 +17,7 @@ function setCookie(name, value) {
 // 備份 Cookie
 function saveCookies(cookies) {
   if (!cookies) return;
-  chrome.storage.sync.set({
+  chrome.storage.local.set({
     document_cookie: cookies,
   },
   function () {

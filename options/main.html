@@ -436,6 +436,17 @@
     <div class="content">
       <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
         <div class="title">
+          無票自動隱藏
+        </div>
+        <div class="content">
+          <label class="switch">
+            <input type="checkbox" name="noTicketAutoHide" class="field-item">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+      <div class="content-item" data-platform="tixCraft,kkTix,ticketPlus">
+        <div class="title">
           無票自動重整
         </div>
         <div class="content">
@@ -564,6 +575,10 @@
     </div>
   </div>
   <div id="floatingButton">
+    <button id="load-setting-btn">載入設定</button>
+    <button id="copy-setting-btn">複製設定</button>
+    <button id="clear-setting-btn">清除設定</button>
+    <hr>
     <a href="#eventSetting" class="floatingButton">活動設定</a>
     <a href="#sessionSetting" class="floatingButton">場次設定</a>
     <a href="#ticketSetting" class="floatingButton">票券設定</a>

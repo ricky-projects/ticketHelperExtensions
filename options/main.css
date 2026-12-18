@@ -416,3 +416,34 @@ textarea::placeholder {
 .confirm-btn:hover {
   background-color: #0056b3;
 }
+
+#load-setting-btn {
+  background-color: #2bb6bd; /* 背景顏色 */
+  color: white; /* 字體顏色 */
+  padding: 10px 15px; /* 內邊距 */
+  border-radius: 5px; /* 圓角 */
+  text-decoration: none; /* 去掉下劃線 */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* 陰影效果 */
+  transition: background-color 0.3s; /* 過渡效果 */
+  border: 0px;
+}
+#copy-setting-btn {
+  background-color: #2bbd4b; /* 背景顏色 */
+  color: white; /* 字體顏色 */
+  padding: 10px 15px; /* 內邊距 */
+  border-radius: 5px; /* 圓角 */
+  text-decoration: none; /* 去掉下劃線 */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* 陰影效果 */
+  transition: background-color 0.3s; /* 過渡效果 */
+  border: 0px;
+}
+#clear-setting-btn {
+  background-color: #f33838; /* 背景顏色 */
+  color: white; /* 字體顏色 */
+  padding: 10px 15px; /* 內邊距 */
+  border-radius: 5px; /* 圓角 */
+  text-decoration: none; /* 去掉下劃線 */
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* 陰影效果 */
+  transition: background-color 0.3s; /* 過渡效果 */
+  border: 0px;
+}
